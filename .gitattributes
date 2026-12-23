@@ -1,0 +1,5 @@
+# Preserve download bytes and avoid treating PDF internals as source text.
+*.pdf binary
+*.zip binary
+# The supplied tracker uses CSV-standard CRLF line endings.
+*.csv -text whitespace=cr-at-eol

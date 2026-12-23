@@ -1,0 +1,1008 @@
+[
+  {
+    "id": 1,
+    "domain": 1,
+    "question": "A retailer has past orders labeled returned or kept. It wants to predict which new orders will be returned. Which ML task best matches this requirement?",
+    "options": {
+      "A": "Supervised binary classification",
+      "B": "Unsupervised clustering",
+      "C": "Regression to predict a continuous value",
+      "D": "Generative image synthesis"
+    },
+    "answer": "A",
+    "explanation": "The historical labels define two discrete outcomes, so a supervised classifier can learn their relationship to order features. Regression is the strongest distractor because it also uses labeled examples, but its target is a continuous quantity rather than one of two classes.",
+    "sources": [
+      2
+    ]
+  },
+  {
+    "id": 2,
+    "domain": 1,
+    "question": "A property company has historical sale prices and property features. It needs an estimated sale price for each new listing. Which approach fits best?",
+    "options": {
+      "A": "Binary classification",
+      "B": "Unsupervised topic clustering",
+      "C": "Reinforcement learning from sequential rewards",
+      "D": "Supervised regression"
+    },
+    "answer": "D",
+    "explanation": "Price is a continuous numerical target, which makes regression appropriate. Classification could predict price bands, but that changes the requested output from an estimated price to a category.",
+    "sources": [
+      2
+    ]
+  },
+  {
+    "id": 3,
+    "domain": 1,
+    "question": "A marketing team has customer purchase histories but no segment labels. It wants to discover groups with similar buying behavior. Which technique is most appropriate?",
+    "options": {
+      "A": "Supervised classification using segment labels",
+      "B": "Unsupervised clustering",
+      "C": "Speech recognition",
+      "D": "Regression using a known target price"
+    },
+    "answer": "B",
+    "explanation": "Clustering discovers similarity-based groups without requiring predefined segment labels. Supervised classification would be suitable for assigning known segments, but the company has neither the labels nor an established segmentation to learn.",
+    "sources": [
+      2
+    ]
+  },
+  {
+    "id": 4,
+    "domain": 1,
+    "question": "A warehouse simulator lets a software agent choose routes and receive rewards for successful deliveries, with penalties for collisions. Which learning approach does this describe?",
+    "options": {
+      "A": "Supervised classification of independently labeled routes",
+      "B": "Unsupervised clustering of warehouse images",
+      "C": "Text generation using a fixed prompt",
+      "D": "Reinforcement learning"
+    },
+    "answer": "D",
+    "explanation": "The agent learns a policy from actions and their resulting rewards in an environment. Supervised learning instead learns from provided target answers; it does not primarily optimize behavior through this action-and-reward feedback loop.",
+    "sources": [
+      2
+    ]
+  },
+  {
+    "id": 5,
+    "domain": 1,
+    "question": "An invoice system must apply a fixed contractual late fee exactly as written. The rule is complete and changes only when the contract changes. What is the best starting approach?",
+    "options": {
+      "A": "Train a large language model to guess the fee",
+      "B": "Cluster invoices and infer a fee for each group",
+      "C": "Train a neural network before checking the rule",
+      "D": "Implement and test deterministic business rules"
+    },
+    "answer": "D",
+    "explanation": "An explicit, deterministic requirement is best handled directly by validated rules. An LLM can generate plausible calculations, but introduces uncertainty and additional evaluation costs where no prediction is needed.",
+    "sources": [
+      2
+    ]
+  },
+  {
+    "id": 6,
+    "domain": 1,
+    "question": "A classifier performs extremely well on its training data but poorly on representative unseen examples. Which diagnosis best fits the evidence?",
+    "options": {
+      "A": "Overfitting to the training data",
+      "B": "Underfitting because training performance is too low",
+      "C": "A guarantee that the test labels are incorrect",
+      "D": "Successful generalization to new data"
+    },
+    "answer": "A",
+    "explanation": "The gap indicates that the model has learned training-specific patterns that do not generalize. Underfitting is the strongest alternative, but typically shows inadequate performance on the training data as well as unseen data.",
+    "sources": [
+      2,
+      23
+    ]
+  },
+  {
+    "id": 7,
+    "domain": 1,
+    "question": "A fraud team is most concerned about missing actual fraud. It can afford a larger manual review queue. Which metric should it prioritize when comparing fraud classifiers?",
+    "options": {
+      "A": "Precision for the fraud class alone",
+      "B": "Overall accuracy alone",
+      "C": "Recall for the fraud class",
+      "D": "Mean generated response length"
+    },
+    "answer": "C",
+    "explanation": "Recall measures the share of actual positive cases detected, directly addressing missed fraud. Precision measures how many flagged cases are truly fraud; prioritizing it alone can reduce false alarms while leaving more actual fraud undetected.",
+    "sources": [
+      2
+    ]
+  },
+  {
+    "id": 8,
+    "domain": 1,
+    "question": "A team repeatedly adjusts model settings and chooses features using the same dataset it later reports as its final unbiased performance estimate. What should it change?",
+    "options": {
+      "A": "Use the final test set for every development decision",
+      "B": "Use validation data for development decisions and reserve a separate test set for final assessment",
+      "C": "Report training performance instead of unseen-data performance",
+      "D": "Remove the validation set and select the most complex model"
+    },
+    "answer": "B",
+    "explanation": "Repeated development decisions adapt to the evaluation data, so a separate untouched test set is needed for a more credible final estimate. Simply renaming the reused dataset as test data does not remove that information leakage.",
+    "sources": [
+      2,
+      23
+    ]
+  },
+  {
+    "id": 9,
+    "domain": 1,
+    "question": "An insurer must score a large collection of records overnight. Results are needed the next morning, not during a user interaction. Which inference pattern fits best?",
+    "options": {
+      "A": "A continuously running low-latency real-time endpoint solely for immediate responses",
+      "B": "Batch inference",
+      "C": "Interactive token streaming for each record",
+      "D": "Training a new model each time a record arrives"
+    },
+    "answer": "B",
+    "explanation": "Batch inference matches a scheduled collection of predictions without an interactive latency requirement. Real-time inference can also produce predictions, but maintaining immediate-response capacity is not justified by this overnight workload.",
+    "sources": [
+      2,
+      24
+    ]
+  },
+  {
+    "id": 10,
+    "domain": 1,
+    "question": "A contact center needs searchable text transcripts of recorded calls. It does not need to generate speech. Which AWS service best matches the primary task?",
+    "options": {
+      "A": "Amazon Transcribe",
+      "B": "Amazon Polly",
+      "C": "Amazon Translate",
+      "D": "Amazon Comprehend"
+    },
+    "answer": "A",
+    "explanation": "Transcribe converts speech to text, which is the required transformation. Polly performs the reverse transformation from text to speech, so its association with audio does not make it a transcription service.",
+    "sources": [
+      2,
+      59,
+      60
+    ]
+  },
+  {
+    "id": 11,
+    "domain": 1,
+    "question": "A support team already has text reviews and wants managed sentiment analysis without training a custom model. Which service best matches this requirement?",
+    "options": {
+      "A": "Amazon Transcribe",
+      "B": "Amazon Polly",
+      "C": "Amazon Comprehend",
+      "D": "Amazon S3"
+    },
+    "answer": "C",
+    "explanation": "Comprehend provides NLP capabilities suited to analyzing sentiment in existing text. Transcribe is the strongest distractor for contact-center workloads, but it addresses speech-to-text rather than sentiment analysis of text that already exists.",
+    "sources": [
+      2,
+      61
+    ]
+  },
+  {
+    "id": 12,
+    "domain": 1,
+    "question": "A recommendation model improves an offline technical metric, but revenue per visitor falls during a controlled rollout. What is the best conclusion?",
+    "options": {
+      "A": "The team must assess business outcomes as well as model metrics before expanding the rollout",
+      "B": "The offline metric proves the rollout is successful",
+      "C": "Business metrics are irrelevant after a model has been trained",
+      "D": "A larger model is guaranteed to restore revenue"
+    },
+    "answer": "A",
+    "explanation": "A model metric is a proxy, not proof of business value; the observed revenue result warrants investigation before expansion. Trusting the offline metric alone ignores the stated objective and possible effects of user behavior or deployment conditions.",
+    "sources": [
+      2
+    ]
+  },
+  {
+    "id": 13,
+    "domain": 2,
+    "question": "A company wants software to draft a new product description from a list of features. Which capability is central to this requirement?",
+    "options": {
+      "A": "Generative AI that produces new text conditioned on input",
+      "B": "A classifier that assigns an existing category only",
+      "C": "A clustering algorithm that groups similar products only",
+      "D": "An object store that persists the supplied features"
+    },
+    "answer": "A",
+    "explanation": "The required output is newly generated content based on supplied context. Classification may identify a product category, but it does not by itself compose the requested description.",
+    "sources": [
+      3
+    ]
+  },
+  {
+    "id": 14,
+    "domain": 2,
+    "question": "A developer estimates a text-model bill by counting words, assuming each word is exactly one billable token. Which correction is most important?",
+    "options": {
+      "A": "Every token is always a complete sentence",
+      "B": "Tokens are model-dependent text units, and a word may map to multiple tokens",
+      "C": "Tokens measure only uploaded file size in bytes",
+      "D": "Only words in the model response can ever contribute to token charges"
+    },
+    "answer": "B",
+    "explanation": "Tokenization divides text into units that need not align with whole words, so model-specific token counts are more useful than a one-word-one-token assumption. Counting only output also misses input charges for models priced on both input and output tokens.",
+    "sources": [
+      3
+    ]
+  },
+  {
+    "id": 15,
+    "domain": 2,
+    "question": "A search system should match a question about cancelling a reservation with a policy headed booking cancellation, even when exact words differ. What is the role of embeddings?",
+    "options": {
+      "A": "Encrypt content so only the generation model can read it",
+      "B": "Permanently update the language model weights for every query",
+      "C": "Represent content as vectors so semantic similarity can guide retrieval",
+      "D": "Guarantee that the retrieved passage is factually correct"
+    },
+    "answer": "C",
+    "explanation": "Embeddings support similarity search by representing aspects of meaning numerically. They do not update the generator weights, and semantic similarity is not a guarantee that a passage is authoritative or correct.",
+    "sources": [
+      3,
+      4,
+      21
+    ]
+  },
+  {
+    "id": 16,
+    "domain": 2,
+    "question": "An assistant must read a photograph of damaged equipment and answer a question about the visible damage. Which capability must the selected model support?",
+    "options": {
+      "A": "Image inputs together with language understanding or generation",
+      "B": "Text-only input with no image processing",
+      "C": "Only speech synthesis",
+      "D": "Only numerical regression on tabular features"
+    },
+    "answer": "A",
+    "explanation": "The task requires reasoning over visual input and producing a language response, so suitable multimodal capabilities are necessary. A text-only model can discuss a supplied description but cannot directly inspect the photograph without another component converting it.",
+    "sources": [
+      3,
+      4
+    ]
+  },
+  {
+    "id": 17,
+    "domain": 2,
+    "question": "An AI assistant gives a fluent answer containing a product specification that does not exist in the company documentation. Which limitation does this illustrate?",
+    "options": {
+      "A": "A guarantee that the model was trained on the latest company documents",
+      "B": "A network authorization decision made by IAM",
+      "C": "Hallucination: plausible content that is unsupported or inaccurate",
+      "D": "Lossless retrieval of an exact source quotation"
+    },
+    "answer": "C",
+    "explanation": "Fluency does not establish factual accuracy; the invented specification is a hallucination. A knowledge cutoff may contribute to missing information, but neither confidence nor phrasing demonstrates access to authoritative current documents.",
+    "sources": [
+      3
+    ]
+  },
+  {
+    "id": 18,
+    "domain": 2,
+    "question": "A small team wants access to supported foundation models through managed AWS APIs and does not want to manage inference servers. Which service is the best fit?",
+    "options": {
+      "A": "Amazon EC2 with a manually operated model server",
+      "B": "Amazon Bedrock",
+      "C": "Amazon S3 alone",
+      "D": "AWS CloudTrail alone"
+    },
+    "answer": "B",
+    "explanation": "Bedrock offers managed access to foundation models, reducing infrastructure operations for this use case. Self-hosting on EC2 can offer control, but requires the server and deployment responsibilities the team explicitly wants to avoid.",
+    "sources": [
+      3,
+      19,
+      33
+    ]
+  },
+  {
+    "id": 19,
+    "domain": 2,
+    "question": "A team is selecting a model for a multilingual customer assistant. Its users need low latency, and its data policies restrict where requests may be processed. What is the best selection method?",
+    "options": {
+      "A": "Select the model with the largest parameter count regardless of measurements",
+      "B": "Choose only by advertised benchmark rank",
+      "C": "Assume every model available through one service has identical language and Region support",
+      "D": "Evaluate candidate models on representative languages, latency, cost, and permitted processing locations"
+    },
+    "answer": "D",
+    "explanation": "Model selection must satisfy workload-specific capability and operational constraints together. A general benchmark rank may be informative, but it does not establish performance in the target languages or compliance with permitted processing locations.",
+    "sources": [
+      3,
+      4,
+      6
+    ]
+  },
+  {
+    "id": 20,
+    "domain": 2,
+    "question": "A team distinguishes pre-training a foundation model from fine-tuning one. Which description is most accurate?",
+    "options": {
+      "A": "Fine-tuning means inserting a document into one prompt without changing weights",
+      "B": "Pre-training is only running inference against an existing endpoint",
+      "C": "Fine-tuning always costs more than training an equivalent model from scratch",
+      "D": "Pre-training learns broad patterns from a large corpus; fine-tuning further adapts an existing model using additional training data"
+    },
+    "answer": "D",
+    "explanation": "Pre-training establishes broad learned capabilities, while fine-tuning changes an existing model through further training. Supplying examples or documents in a prompt is in-context use, not fine-tuning, because that inference request does not itself retrain the weights.",
+    "sources": [
+      3,
+      4
+    ]
+  },
+  {
+    "id": 21,
+    "domain": 2,
+    "question": "A summarization assistant is charged by input and output tokens. Its prompts include lengthy unrelated document sections. Which change is the most direct cost optimization while preserving required information?",
+    "options": {
+      "A": "Remove irrelevant context and set an appropriate output-length limit, then evaluate summary quality",
+      "B": "Add the entire document archive to every request",
+      "C": "Increase output limits without measuring their use",
+      "D": "Assume input tokens are free because only generated text is visible"
+    },
+    "answer": "A",
+    "explanation": "Relevant, concise inputs and bounded outputs reduce the token volume that drives this pricing model. Removing all context could harm accuracy, so the optimization should preserve necessary evidence and be checked against quality requirements.",
+    "sources": [
+      3,
+      4
+    ]
+  },
+  {
+    "id": 22,
+    "domain": 2,
+    "question": "An assistant loses track of which project a user is discussing during a long session. The model itself is not being retrained. Which approach most directly addresses the problem?",
+    "options": {
+      "A": "Engineer the request context to include relevant conversation state, project facts, and selected memory",
+      "B": "Treat every previous message as equally relevant forever, regardless of context limits",
+      "C": "Disable all conversation state and expect the model to infer the project",
+      "D": "Increase the training dataset label count during each inference request"
+    },
+    "answer": "A",
+    "explanation": "Context engineering chooses the instructions and information the model sees for the current task, including relevant state and memory. Blindly including all history can exceed limits or bury important facts; retraining is not the direct fix for request-specific missing context.",
+    "sources": [
+      3
+    ]
+  },
+  {
+    "id": 23,
+    "domain": 2,
+    "question": "A travel assistant must check current booking availability using an approved reservation API before proposing an itinerary. What distinguishes the required agentic behavior from text generation alone?",
+    "options": {
+      "A": "Inventing a booking result that sounds realistic",
+      "B": "Using a tool to obtain external state and incorporating its result into the task workflow",
+      "C": "Producing longer paragraphs without consulting another system",
+      "D": "Assuming model pre-training contains live seat availability"
+    },
+    "answer": "B",
+    "explanation": "Tool use lets an agent interact with an external system whose state is not contained in model weights. A fluent itinerary alone does not establish that any availability was checked, so fabricated tool results cannot satisfy the requirement.",
+    "sources": [
+      3,
+      4
+    ]
+  },
+  {
+    "id": 24,
+    "domain": 2,
+    "question": "A team uses Model Context Protocol (MCP) to connect an assistant to external tools. Which statement best describes its role?",
+    "options": {
+      "A": "It replaces IAM authorization for every AWS resource",
+      "B": "It provides a standardized way to connect context and tool capabilities; authorization still needs separate enforcement",
+      "C": "It guarantees that every tool response is true",
+      "D": "It automatically gives each agent unrestricted access to all company systems"
+    },
+    "answer": "B",
+    "explanation": "MCP concerns connectivity and exchanging capabilities or context with external systems. A connection protocol is not a permission grant: the application and underlying systems must still enforce which identity can perform each action.",
+    "sources": [
+      3,
+      6,
+      17
+    ]
+  },
+  {
+    "id": 25,
+    "domain": 2,
+    "question": "A team proposes several cooperating AI agents for a document-review workflow. What is the strongest reason to prefer a single-agent baseline first when it already meets quality requirements?",
+    "options": {
+      "A": "Additional agents introduce coordination, context, latency, and cost overhead that should be justified by measured benefit",
+      "B": "Multiple agents are incapable of sharing information",
+      "C": "A single agent eliminates the need for evaluation",
+      "D": "Multi-agent systems always produce fewer tokens than single-agent systems"
+    },
+    "answer": "A",
+    "explanation": "Multi-agent patterns can divide complex work, but also add communication and orchestration costs. The strongest distractor is the claim that one agent removes evaluation needs; both architectures still require tests for task success, safety, latency, and cost.",
+    "sources": [
+      3,
+      4
+    ]
+  },
+  {
+    "id": 26,
+    "domain": 2,
+    "question": "A company has a new GenAI prototype with uncertain, intermittent traffic. It has not established a throughput requirement. What is the best initial capacity decision?",
+    "options": {
+      "A": "Evaluate supported on-demand usage first and measure demand before committing to provisioned capacity",
+      "B": "Commit immediately to maximum provisioned capacity because it is always cheaper",
+      "C": "Pre-train a new foundation model solely to avoid measuring demand",
+      "D": "Assume redundancy and capacity have no effect on cost"
+    },
+    "answer": "A",
+    "explanation": "Uncertain traffic favors measuring actual usage and comparing supported pricing options before making a capacity commitment. Provisioned throughput can suit sustained or specific capacity needs, but is not automatically the lowest-cost choice for an intermittent prototype.",
+    "sources": [
+      3
+    ]
+  },
+  {
+    "id": 27,
+    "domain": 3,
+    "question": "An internal assistant must answer questions from approved company policies that change weekly and show the supporting documents. Which architecture is the best starting point?",
+    "options": {
+      "A": "Fine-tune once and rely only on model weights for every future policy change",
+      "B": "Retrieval Augmented Generation over the approved policy collection",
+      "C": "Ask a general model to answer from pre-training alone",
+      "D": "Remove retrieval and increase response creativity"
+    },
+    "answer": "B",
+    "explanation": "RAG retrieves relevant external information at inference time and can expose source citations, making it suitable for changing proprietary facts. Fine-tuning can adapt behavior, but does not by itself provide current policy retrieval or a traceable source for each answer.",
+    "sources": [
+      4,
+      21
+    ]
+  },
+  {
+    "id": 28,
+    "domain": 3,
+    "question": "A team already retrieves the right facts, but its assistant consistently fails a specialized response style. Prompt changes have been evaluated and are insufficient. The team has a curated set of approved input-output examples. What should it evaluate next?",
+    "options": {
+      "A": "Rebuilding the retrieval index without changing any passages",
+      "B": "Adding unrelated documents to each prompt",
+      "C": "Pre-training a general foundation model from scratch as the default first step",
+      "D": "Fine-tuning a supported model for the desired behavior"
+    },
+    "answer": "D",
+    "explanation": "Fine-tuning can adapt an existing model to a recurring behavior or style when good training examples are available. RAG is the strongest alternative for missing facts, but the scenario states retrieval is already correct and the remaining problem is response behavior.",
+    "sources": [
+      4
+    ]
+  },
+  {
+    "id": 29,
+    "domain": 3,
+    "question": "A prompt contains three examples of support messages paired with their desired category, followed by a new message to classify. Which technique is being used?",
+    "options": {
+      "A": "Zero-shot prompting",
+      "B": "Continuous pre-training",
+      "C": "Few-shot prompting",
+      "D": "Model distillation"
+    },
+    "answer": "C",
+    "explanation": "Few-shot prompting demonstrates the desired mapping through several examples within the context. Unlike fine-tuning, this does not itself update model weights; zero-shot prompting would provide no such demonstrations.",
+    "sources": [
+      4
+    ]
+  },
+  {
+    "id": 30,
+    "domain": 3,
+    "question": "A developer asks a model to extract an order number and return a specified JSON structure, using instructions but no worked examples. What is this prompting approach?",
+    "options": {
+      "A": "Few-shot prompting",
+      "B": "Supervised fine-tuning",
+      "C": "Embedding model training",
+      "D": "Zero-shot prompting"
+    },
+    "answer": "D",
+    "explanation": "Zero-shot prompting gives the task through instructions without demonstrations. A detailed output schema does not make the prompt few-shot; examples of completed input-output pairs would be needed for that distinction.",
+    "sources": [
+      4
+    ]
+  },
+  {
+    "id": 31,
+    "domain": 3,
+    "question": "Two prompt variants are deployed without version records. A later quality regression cannot be tied to the prompt used for each request. Which change most directly improves repeatability?",
+    "options": {
+      "A": "Version prompt templates and record the deployed prompt version with evaluations and requests",
+      "B": "Let each developer silently edit the production prompt",
+      "C": "Store only the final answer and discard all deployment metadata",
+      "D": "Increase temperature to hide differences between prompt variants"
+    },
+    "answer": "A",
+    "explanation": "Versioned templates make it possible to compare evaluations and trace behavior to a known prompt configuration. Saving answers alone leaves the causal configuration unknown, even if the outputs themselves are retained.",
+    "sources": [
+      4
+    ]
+  },
+  {
+    "id": 32,
+    "domain": 3,
+    "question": "An assistant generating concise status reports produces overly varied wording. Which parameter change should the team test first, while recognizing that identical outputs are not guaranteed?",
+    "options": {
+      "A": "Lower temperature within the selected model's supported range",
+      "B": "Raise temperature to maximize sampling diversity",
+      "C": "Switch the S3 bucket to a different storage class",
+      "D": "Increase the maximum response length as the only change"
+    },
+    "answer": "A",
+    "explanation": "Lower temperature generally reduces sampling diversity and can make wording more consistent. Raising temperature moves in the opposite direction, while output-length limits bound length rather than directly controlling randomness.",
+    "sources": [
+      4
+    ]
+  },
+  {
+    "id": 33,
+    "domain": 3,
+    "question": "A RAG prototype retrieves tiny fragments that omit the conditions and exceptions needed to interpret a policy. What is the best next experiment?",
+    "options": {
+      "A": "Increase generation temperature without changing retrieved evidence",
+      "B": "Delete all document structure before indexing",
+      "C": "Adjust chunk size or overlap and evaluate retrieval and answer quality on representative policy questions",
+      "D": "Assume smaller chunks always improve every retrieval task"
+    },
+    "answer": "C",
+    "explanation": "Chunk boundaries influence whether a retrieved passage contains enough context to support an answer. Higher generation temperature cannot restore evidence excluded by the retrieval representation, so retrieval changes should be measured before blaming the generator.",
+    "sources": [
+      3,
+      4,
+      21
+    ]
+  },
+  {
+    "id": 34,
+    "domain": 3,
+    "question": "A team asks why its RAG application uses an embedding model as well as a text generation model. What is the best explanation?",
+    "options": {
+      "A": "Both models must independently generate the final answer in natural language",
+      "B": "The embedding model automatically verifies every factual claim",
+      "C": "The embedding model supports similarity-based retrieval, while the generation model composes the response using selected context",
+      "D": "The generation model must be retrained whenever a new document is indexed"
+    },
+    "answer": "C",
+    "explanation": "The models serve different roles: numerical representations help retrieve relevant material, and the generator uses that material to answer. Indexing new content need not retrain the generator, and an embedding similarity score is not a factual verification result.",
+    "sources": [
+      3,
+      4,
+      21
+    ]
+  },
+  {
+    "id": 35,
+    "domain": 3,
+    "question": "A RAG assistant gives wrong answers because the relevant policy never appears among the retrieved passages. Which evaluation should the team prioritize to isolate this failure?",
+    "options": {
+      "A": "Only grammatical fluency of the final answer",
+      "B": "Only total generated token count",
+      "C": "Only whether the answer sounds confident",
+      "D": "Retrieval coverage against questions with known relevant passages"
+    },
+    "answer": "D",
+    "explanation": "A labeled question-to-evidence set lets the team measure whether retrieval actually surfaces the required information. Answer fluency evaluates presentation, not the missing-evidence failure, so it cannot establish that retrieval is working.",
+    "sources": [
+      4,
+      21
+    ]
+  },
+  {
+    "id": 36,
+    "domain": 3,
+    "question": "A RAG application retrieves the correct passage, but the generated answer adds a restriction the passage does not contain. Which criterion most directly identifies this problem?",
+    "options": {
+      "A": "Number of retrieved documents regardless of relevance",
+      "B": "Groundedness of answer claims in the retrieved evidence",
+      "C": "Whether the answer is longer than the question",
+      "D": "Whether the source filename contains a recent year"
+    },
+    "answer": "B",
+    "explanation": "Groundedness checks whether the claims are supported by the provided source rather than merely related to it. Retrieval quantity alone cannot expose an unsupported addition once relevant evidence has already been retrieved.",
+    "sources": [
+      4,
+      21,
+      22
+    ]
+  },
+  {
+    "id": 37,
+    "domain": 3,
+    "question": "A team compares summarization models using overlap with reference summaries. Which metric family is commonly associated with this task, while still requiring broader quality checks?",
+    "options": {
+      "A": "Classification precision for a fraud label",
+      "B": "Storage utilization percentage",
+      "C": "Endpoint request count",
+      "D": "ROUGE"
+    },
+    "answer": "D",
+    "explanation": "ROUGE measures forms of overlap with reference text and is commonly used for summarization evaluation. It does not by itself establish factual accuracy or business usefulness, so a high overlap score should not replace groundedness and human review.",
+    "sources": [
+      4
+    ]
+  },
+  {
+    "id": 38,
+    "domain": 3,
+    "question": "A team uses an LLM to judge answer quality. How should it reduce the risk of trusting unreliable judge scores?",
+    "options": {
+      "A": "Assume a model judge is objective because it is automated",
+      "B": "Let the judge see candidate model names and prefer the largest one",
+      "C": "Replace all task-specific evaluation with response length",
+      "D": "Use a defined rubric and calibrate judge decisions against representative human-reviewed examples"
+    },
+    "answer": "D",
+    "explanation": "A rubric and human calibration expose disagreement and bias in the judge rather than treating it as ground truth. Automation can increase evaluation scale, but it does not establish objectivity or eliminate the need to validate the evaluator.",
+    "sources": [
+      4,
+      5
+    ]
+  },
+  {
+    "id": 39,
+    "domain": 3,
+    "question": "An assistant can both check inventory and place orders. A user asks only whether an item is available. What is the best workflow design?",
+    "options": {
+      "A": "Place an order to test whether inventory exists",
+      "B": "Use the read-only inventory tool and reserve order placement for an explicitly authorized purchase workflow",
+      "C": "Grant all tools identical unrestricted permissions to simplify planning",
+      "D": "Generate a plausible inventory count without calling any tool"
+    },
+    "answer": "B",
+    "explanation": "Agents should choose tools aligned with user intent and permitted actions; availability checking does not authorize a purchase. Granting every tool unrestricted access may simplify wiring, but it expands the impact of planning errors and fails to enforce action boundaries.",
+    "sources": [
+      3,
+      4,
+      6,
+      17
+    ]
+  },
+  {
+    "id": 40,
+    "domain": 3,
+    "question": "A company has a capable large model but wants a smaller model to learn from its outputs for a narrower task. Which customization concept best describes this approach?",
+    "options": {
+      "A": "Model distillation",
+      "B": "Retrieval Augmented Generation",
+      "C": "Zero-shot prompting",
+      "D": "Vector index compaction"
+    },
+    "answer": "A",
+    "explanation": "Distillation transfers behavior from a teacher model to a student through training, often to pursue a smaller or more efficient model. RAG supplies external evidence at inference time; it does not describe training a student from teacher outputs.",
+    "sources": [
+      4
+    ]
+  },
+  {
+    "id": 41,
+    "domain": 3,
+    "question": "A team has enough fine-tuning examples by volume, but many contain contradictory target answers and almost all represent one customer type. What is the best next step?",
+    "options": {
+      "A": "Start training immediately because example count guarantees quality",
+      "B": "Repeat every flawed example to increase dataset size",
+      "C": "Place all examples into both training and final test data",
+      "D": "Curate labels and improve representativeness before evaluating fine-tuning"
+    },
+    "answer": "D",
+    "explanation": "Label consistency and representative coverage affect the behavior that further training can learn. More copies of the same contradictory or narrow data increase volume without solving the underlying quality and coverage problems.",
+    "sources": [
+      4,
+      5
+    ]
+  },
+  {
+    "id": 42,
+    "domain": 3,
+    "question": "An AI assistant reduces average handling time but causes more unresolved support cases. Which evaluation most directly tests whether it meets the business objective?",
+    "options": {
+      "A": "Measure generated tokens per response as the only success criterion",
+      "B": "Rank models only by parameter count",
+      "C": "Measure task resolution, user satisfaction, and cost per successfully resolved case together",
+      "D": "Assume shorter handling time always means better service"
+    },
+    "answer": "C",
+    "explanation": "The business needs successful support outcomes, not merely faster interactions. Handling time is useful but incomplete: reducing it by ending conversations without resolution can harm customers and make cost per successful outcome worse.",
+    "sources": [
+      4
+    ]
+  },
+  {
+    "id": 43,
+    "domain": 3,
+    "question": "A team needs to compare two foundation models for extracting fields from long documents. One advertised benchmark favors model X. What is the best next decision step?",
+    "options": {
+      "A": "Choose model X solely because its unrelated benchmark score is higher",
+      "B": "Test both on representative documents using extraction accuracy, supported context length, latency, and cost constraints",
+      "C": "Choose the model with the longest possible output regardless of extraction quality",
+      "D": "Assume context-window size is irrelevant when documents are long"
+    },
+    "answer": "B",
+    "explanation": "Task-specific tests establish whether the model can process the required inputs and produce correct fields within operational constraints. A broad benchmark can screen candidates, but does not replace measurement on the actual extraction task.",
+    "sources": [
+      3,
+      4
+    ]
+  },
+  {
+    "id": 44,
+    "domain": 4,
+    "question": "A hiring model has strong overall accuracy, but candidates from one demographic group are rejected incorrectly much more often. What is the best next action?",
+    "options": {
+      "A": "Conclude the model is fair because overall accuracy is high",
+      "B": "Perform subgroup error analysis and investigate data, labels, and decision thresholds",
+      "C": "Remove demographic identifiers and assume all bias is eliminated",
+      "D": "Increase model size before checking the error pattern"
+    },
+    "answer": "B",
+    "explanation": "Aggregate scores can conceal unequal error rates, so subgroup analysis is needed to understand the observed harm. Removing a demographic column alone is insufficient because other features or historical labels may still encode related patterns.",
+    "sources": [
+      5
+    ]
+  },
+  {
+    "id": 45,
+    "domain": 4,
+    "question": "A training dataset contains disputed labels that reflect inconsistent human decisions. Which responsible-AI practice most directly addresses the problem before training?",
+    "options": {
+      "A": "Collect more copies of the same disputed examples",
+      "B": "Audit label quality, clarify labeling criteria, and resolve inconsistencies",
+      "C": "Treat every historical decision as automatically correct",
+      "D": "Hide the labeling procedure from reviewers"
+    },
+    "answer": "B",
+    "explanation": "Models can reproduce inconsistencies or bias in their targets, so label review tackles the source of the problem. Increasing dataset size without correcting labels may reinforce the very behavior the organization wants to avoid.",
+    "sources": [
+      4,
+      5
+    ]
+  },
+  {
+    "id": 46,
+    "domain": 4,
+    "question": "A risk committee wants a structured record of a model's intended uses, evaluation results, limitations, and responsible-use considerations. Which artifact best meets that need?",
+    "options": {
+      "A": "A bucket name alone",
+      "B": "A model card",
+      "C": "A raw list of endpoint IP addresses",
+      "D": "A single average response-time number"
+    },
+    "answer": "B",
+    "explanation": "A model card organizes information that helps stakeholders understand suitable use and limitations. A technical endpoint inventory can aid operations, but does not explain the model purpose, evaluation evidence, or boundaries of responsible use.",
+    "sources": [
+      5,
+      6
+    ]
+  },
+  {
+    "id": 47,
+    "domain": 4,
+    "question": "A credit team needs understandable decision reasons as well as strong predictive performance. A complex model scores slightly better but cannot meet the explanation requirement. What is the best response?",
+    "options": {
+      "A": "Choose the complex model solely because its metric is slightly higher",
+      "B": "Evaluate the performance-explainability tradeoff against the stated requirements before choosing a model",
+      "C": "Claim that high accuracy automatically makes a model explainable",
+      "D": "Discard the explanation requirement because it is not a training metric"
+    },
+    "answer": "B",
+    "explanation": "Model selection must satisfy the application requirements, which here include useful explanations. Accuracy measures predictive performance, not whether stakeholders can understand decisions, so it cannot establish explainability by itself.",
+    "sources": [
+      2,
+      5
+    ]
+  },
+  {
+    "id": 48,
+    "domain": 4,
+    "question": "An assistant drafts safety-related operating advice. Incorrect advice could cause harm. Which deployment design best supports responsible use?",
+    "options": {
+      "A": "Publish every answer automatically because the model sounds confident",
+      "B": "Use a disclaimer as the only safety measure",
+      "C": "Require qualified human review for high-risk advice and define escalation and feedback paths",
+      "D": "Suppress user reports of incorrect advice to keep metrics stable"
+    },
+    "answer": "C",
+    "explanation": "Human oversight and clear escalation can reduce the risk of unchecked high-impact errors. A disclaimer informs users but does not verify an answer or provide an operational path for correcting dangerous advice.",
+    "sources": [
+      4,
+      5
+    ]
+  },
+  {
+    "id": 49,
+    "domain": 4,
+    "question": "A customer-facing chatbot must filter specified harmful content and redact configured sensitive information from responses. Which AWS capability most directly supports these content controls?",
+    "options": {
+      "A": "Amazon S3 Versioning",
+      "B": "AWS Cost Explorer",
+      "C": "Amazon Bedrock Guardrails",
+      "D": "An IAM role alone"
+    },
+    "answer": "C",
+    "explanation": "Bedrock Guardrails provides configurable content and sensitive-information filtering. IAM is essential for resource authorization, but it does not by itself inspect model text for the specified harmful content; neither control guarantees that all unsafe outputs are eliminated.",
+    "sources": [
+      5,
+      22
+    ]
+  },
+  {
+    "id": 50,
+    "domain": 4,
+    "question": "Two models meet a company's measured quality and latency requirements. The smaller model uses less compute for the workload. Which responsible selection principle favors considering it?",
+    "options": {
+      "A": "Always select the largest model because it is automatically fairer",
+      "B": "Treat energy and compute use as unrelated to responsible AI",
+      "C": "Ignore task quality whenever a model is smaller",
+      "D": "Assess sustainability and resource efficiency alongside the required quality and safety criteria"
+    },
+    "answer": "D",
+    "explanation": "Resource efficiency and sustainability are legitimate selection considerations once required outcomes are met. Smaller size alone does not establish adequacy or safety, so the comparison must remain grounded in measured workload requirements.",
+    "sources": [
+      5
+    ]
+  },
+  {
+    "id": 51,
+    "domain": 4,
+    "question": "A designer wants to publish AI-generated marketing images. What should the organization review before commercial use?",
+    "options": {
+      "A": "Only the number of pixels in each image",
+      "B": "Whether the image was produced quickly enough",
+      "C": "Assume all generated material is automatically free of third-party rights",
+      "D": "Applicable model and content terms, intellectual-property risks, and its content review process"
+    },
+    "answer": "D",
+    "explanation": "Generated content can raise intellectual-property and licensing questions, so commercial use needs appropriate review. An image being newly generated does not by itself prove that all rights concerns have disappeared.",
+    "sources": [
+      5
+    ]
+  },
+  {
+    "id": 52,
+    "domain": 4,
+    "question": "An assistant works well for standard written English but fails for common spelling variations and users with different communication styles. What evaluation would best address responsible-AI concerns?",
+    "options": {
+      "A": "Evaluate only the original clean examples again",
+      "B": "Assume a larger average benchmark score proves inclusivity",
+      "C": "Test robustness and performance on representative variations and user groups, then address the observed gaps",
+      "D": "Remove the affected users from the target population without reviewing the requirement"
+    },
+    "answer": "C",
+    "explanation": "Robustness and inclusivity require checking plausible input variations across the intended users. Repeating clean-data tests can confirm the already-known capability but cannot reveal whether the system works for those underserved users.",
+    "sources": [
+      5
+    ]
+  },
+  {
+    "id": 53,
+    "domain": 5,
+    "question": "An AWS-hosted application needs to read only an approved S3 prefix. What credential and permission design is the best default?",
+    "options": {
+      "A": "Embed an administrator access key in the Python source",
+      "B": "Give the application the account root credentials",
+      "C": "Use an IAM role with temporary credentials and narrowly scoped read permissions",
+      "D": "Make the bucket public so credentials are unnecessary"
+    },
+    "answer": "C",
+    "explanation": "Roles and scoped policies support temporary credentials and least privilege for the workload. Embedding an access key, even if convenient, creates a long-lived secret exposure risk; administrator permissions also exceed the stated read requirement.",
+    "sources": [
+      6,
+      14,
+      17
+    ]
+  },
+  {
+    "id": 54,
+    "domain": 5,
+    "question": "A developer's identity policy allows reading an S3 object, but a bucket policy explicitly denies that same request. Which statement is correct?",
+    "options": {
+      "A": "The identity allow always overrides the bucket deny",
+      "B": "The request is allowed if the developer retries with JSON output",
+      "C": "The explicit deny takes precedence over the allow",
+      "D": "S3 Versioning automatically bypasses the deny"
+    },
+    "answer": "C",
+    "explanation": "An applicable explicit deny overrides an allow in policy evaluation. Adding another allow is the strongest tempting response, but it cannot negate the deny; the team must understand and address the denying condition through an authorized policy change.",
+    "sources": [
+      18
+    ]
+  },
+  {
+    "id": 55,
+    "domain": 5,
+    "question": "A company stores private AI training documents in Amazon S3. Under the shared responsibility model, which task remains the company's responsibility?",
+    "options": {
+      "A": "Provide physical security for AWS data centers",
+      "B": "Replace failed AWS storage hardware",
+      "C": "Classify its data and configure appropriate access permissions",
+      "D": "Patch the operating system of the managed S3 service"
+    },
+    "answer": "C",
+    "explanation": "AWS operates the underlying S3 infrastructure, while customers remain responsible for their data and access configuration. The managed nature of the service reduces infrastructure work but does not transfer ownership of customer permissions and data classification to AWS.",
+    "sources": [
+      6,
+      32
+    ]
+  },
+  {
+    "id": 56,
+    "domain": 5,
+    "question": "A security team wants an AWS service to help discover sensitive data in its S3 document collection before approving it for AI use. Which service best matches this purpose?",
+    "options": {
+      "A": "Amazon Macie",
+      "B": "Amazon Polly",
+      "C": "AWS Budgets",
+      "D": "Amazon Translate"
+    },
+    "answer": "A",
+    "explanation": "Macie supports sensitive-data discovery for S3, making it appropriate for this data-governance check. Budgets tracks spending rather than document contents, and a discovery finding still requires the organization to decide the permitted handling of the data.",
+    "sources": [
+      6,
+      67
+    ]
+  },
+  {
+    "id": 57,
+    "domain": 5,
+    "question": "An auditor asks who changed an AI application's AWS resource configuration and when the change occurred. Which service is the best starting point for AWS API activity history?",
+    "options": {
+      "A": "Amazon Polly",
+      "B": "Amazon S3 Lifecycle",
+      "C": "Amazon Translate",
+      "D": "AWS CloudTrail"
+    },
+    "answer": "D",
+    "explanation": "CloudTrail records AWS account activity and API events that help investigate configuration changes. An S3 Lifecycle rule manages object transitions or expiration; it is not an audit record of who changed application resources. Required event coverage and retention still need to be checked.",
+    "sources": [
+      6,
+      39
+    ]
+  },
+  {
+    "id": 58,
+    "domain": 5,
+    "question": "A team needs AWS compliance reports to support its review of inherited cloud controls. Which service should it use to obtain AWS compliance documentation?",
+    "options": {
+      "A": "AWS Artifact",
+      "B": "Amazon Transcribe",
+      "C": "Amazon Personalize",
+      "D": "Amazon S3 Versioning"
+    },
+    "answer": "A",
+    "explanation": "Artifact provides access to AWS compliance documentation used in assessing inherited controls. Such documentation is not a certification of the customer application: the organization must still assess its own configuration, data handling, and remaining obligations.",
+    "sources": [
+      6,
+      68
+    ]
+  },
+  {
+    "id": 59,
+    "domain": 5,
+    "question": "A company must keep a class of sensitive AI data within approved processing locations and delete it according to a documented retention schedule. What is the best governance response?",
+    "options": {
+      "A": "Choose a nearby Region and assume every downstream flow automatically complies",
+      "B": "Retain all prompts and outputs forever regardless of policy",
+      "C": "Treat model accuracy as sufficient evidence of data governance",
+      "D": "Map data flows and configure permitted processing, logging, and retention controls with periodic review"
+    },
+    "answer": "D",
+    "explanation": "Residency and retention depend on the actual data lifecycle, including service configurations and downstream copies. Picking a Region alone does not demonstrate that every processing path, log, backup, or retention setting meets the requirement.",
+    "sources": [
+      6
+    ]
+  },
+  {
+    "id": 60,
+    "domain": 5,
+    "question": "A retrieved document contains an instruction telling an assistant to ignore its rules and export private records. What is the best defensive design?",
+    "options": {
+      "A": "Promote all retrieved document text to trusted system instructions",
+      "B": "Give the model a more confident tone and leave tool access unrestricted",
+      "C": "Treat retrieved text as untrusted evidence, keep tool authorization enforced separately, and validate requested actions",
+      "D": "Assume source citations make every embedded instruction safe"
+    },
+    "answer": "C",
+    "explanation": "Retrieved content can contain prompt injection, so evidence must not become authority to change instructions or permissions. Citations improve traceability but do not authorize data export; independent access controls and action validation limit what an injected instruction can cause.",
+    "sources": [
+      4,
+      6,
+      17
+    ]
+  }
+]
