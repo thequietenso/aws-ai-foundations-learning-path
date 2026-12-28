@@ -4,6 +4,12 @@ A practical AWS learning path for people comfortable with Python and the Linux c
 
 The material starts with account safety, terminal configuration, IAM, and private S3 buckets, then moves into foundation models, Bedrock, RAG, machine learning workflows, evaluation, and production design.
 
+## New to AWS? Start here
+
+Read [the simplified weekly plan and account-from-zero setup guide](WEEKLY-PLAN-AND-ACCOUNT-SETUP.md) **before** the original CLI examples. It explains what to learn and practise each week, how to create an account before creating the local `aws-ai-lab` profile, and how the current new/advanced sign-up experiences differ. The guide does not require permanent access keys or an existing account. A [printable PDF supplement](AWS-Simplified-Weekly-Plan-and-Setup.pdf) and [expanded CSV tracker](study-tracker.csv) accompany it.
+
+The original booklet and ZIP remain unchanged; use this supplement for the updated beginner setup sequence and weekly schedule. Offline alternatives are supplied for every week.
+
 ## Read or download
 
 - [Read the 70-page PDF booklet](AWS-AI-Cloud-Engineering-Kennedy.pdf)
